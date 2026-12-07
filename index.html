@@ -13,12 +13,9 @@
       background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
       color: #fff;
       min-height: 100vh;
-      padding: 20px 16px;
+      padding: 20px 16px 90px;
     }
-    header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
+    header { text-align: center; margin-bottom: 24px; }
     h1 { font-size: 1.6rem; font-weight: 800; }
     .subtitle { color: #a0aec0; font-size: 0.85rem; margin-top: 6px; }
     .glass {
@@ -34,23 +31,15 @@
       gap: 12px;
       margin-bottom: 24px;
     }
-    .card {
-      padding: 22px 16px;
-      text-align: center;
-    }
+    .card { padding: 22px 16px; text-align: center; }
     .card.tether { background: rgba(38, 161, 123, 0.15); border-color: rgba(38, 161, 123, 0.3); }
     .card.usd { background: rgba(59, 130, 246, 0.15); border-color: rgba(59, 130, 246, 0.3); }
     .label { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 8px; }
     .price { font-size: 1.9rem; font-weight: 800; }
     .unit { font-size: 0.75rem; color: #94a3b8; margin-top: 4px; }
-    .converter {
-      padding: 20px;
-      margin-bottom: 20px;
-    }
+    .converter { padding: 20px; margin-bottom: 20px; }
     .converter h2 { font-size: 1.1rem; margin-bottom: 16px; text-align: center; }
-    .input-group {
-      margin-bottom: 16px;
-    }
+    .input-group { margin-bottom: 16px; }
     .input-group label { display: block; font-size: 0.85rem; margin-bottom: 6px; color: #cbd5e1; }
     input {
       width: 100%;
@@ -64,20 +53,14 @@
       text-align: center;
     }
     input:focus { outline: none; border-color: #38bdf8; }
-    .refresh-btn {
-      display: block;
-      width: 100%;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #fff;
-      padding: 14px;
-      border-radius: 14px;
-      font-size: 1rem;
-      font-family: inherit;
-      cursor: pointer;
-      margin-top: 10px;
-    }
     .loading { text-align: center; padding: 40px; color: #94a3b8; }
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 60px;
+      background: rgba(15,15,25,0.8); backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex; justify-content: center; align-items: center;
+      font-size: 13px; opacity: 0.85;
+    }
   </style>
 </head>
 <body>
@@ -88,34 +71,48 @@
 
   <div id="content" class="loading">در حال دریافت قیمت‌ها...</div>
 
+  <div class="bottom-bar">بازار آزاد • هر ۲۰ ثانیه به‌روزرسانی</div>
+
   <script>
     let usdtRate = 0;
-    let usdRate = 0;
+
+    async function fetchPrice(symbol) {
+      const proxies = [
+        `https://corsproxy.io/?${encodeURIComponent(`https://api.priceto.day/v1/latest/irr/${symbol}`)}`,
+        `https://api.priceto.day/v1/latest/irr/${symbol}`
+      ];
+      for (const url of proxies) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data.success && data.price) return Math.round(data.price / 10);
+        } catch (e) {}
+      }
+      return null;
+    }
 
     async function loadRates() {
       const content = document.getElementById('content');
       const updated = document.getElementById('updated');
       try {
-        const res = await fetch('https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/popular.json');
-        const json = await res.json();
-        const data = json.data || [];
+        const usdt = await fetchPrice('tether');
+        const usd = await fetchPrice('usd');
 
-        const usdt = data.find(i => i.symbol === 'USDT_IRR');
-        const usd = data.find(i => i.symbol === 'USD_IRR_FREE');
+        usdtRate = usdt || 0;
 
-        usdtRate = usdt ? Math.round(usdt.price) : 0;
-        usdRate = usd ? Math.round(usd.price) : 0;
+        if (!usdt && !usd) throw new Error();
 
         content.innerHTML = `
           <div class="main-cards">
             <div class="glass card tether">
               <div class="label">تتر (USDT)</div>
-              <div class="price">${usdtRate.toLocaleString('fa-IR')}</div>
+              <div class="price">${(usdt || 0).toLocaleString('fa-IR')}</div>
               <div class="unit">تومان</div>
             </div>
             <div class="glass card usd">
               <div class="label">دلار آمریکا</div>
-              <div class="price">${usdRate.toLocaleString('fa-IR')}</div>
+              <div class="price">${(usd || 0).toLocaleString('fa-IR')}</div>
               <div class="unit">تومان</div>
             </div>
           </div>
@@ -136,7 +133,7 @@
         const now = new Date().toLocaleString('fa-IR');
         updated.textContent = 'آخرین به‌روزرسانی: ' + now;
       } catch (e) {
-        content.innerHTML = '<div class="loading">خطا در دریافت قیمت. دوباره تلاش می‌شود...</div>';
+        content.innerHTML = '<div class="loading">خطا در دریافت قیمت.<br>لطفاً دوباره تلاش کنید یا اتصال را چک کنید.</div>';
       }
     }
 
