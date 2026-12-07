@@ -2,127 +2,145 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>نرخ ارز - نسخه جدید</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>نرخ ارز</title>
 <meta name="theme-color" content="#0a0a12">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 body {
   font-family: 'Vazirmatn', system-ui, sans-serif;
   background: #0a0a12;
-  background-image: radial-gradient(circle at 20% 20%, #1a1a3e 0%, transparent 50%),
-                    radial-gradient(circle at 80% 80%, #2a1a4e 0%, transparent 50%);
+  background-image: radial-gradient(circle at 20% 10%, #1a1a3e 0%, transparent 40%),
+                    radial-gradient(circle at 80% 90%, #2a1a4e 0%, transparent 40%);
   color: #fff;
   min-height: 100vh;
-  padding-bottom: 100px;
+  padding-bottom: 110px;
 }
 .top-bar {
   position: sticky;
   top: 0;
   background: rgba(10, 10, 18, 0.8);
-  backdrop-filter: blur(20px);
+  backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(255,255,255,0.08);
-  padding: 18px 20px;
+  padding: 16px 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   z-index: 50;
 }
-.logo { font-weight: 800; font-size: 1.3rem; display: flex; align-items: center; gap: 8px; }
+.logo { font-weight: 800; font-size: 1.25rem; }
 .refresh-btn {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.08);
   border: none;
   color: #fff;
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 14px;
-  font-size: 20px;
+  font-size: 18px;
   cursor: pointer;
 }
-.container { padding: 20px 16px; }
+.container { padding: 18px 16px; }
 .glass {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 24px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 22px;
 }
 .main-cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin-bottom: 20px;
+  gap: 12px;
+  margin-bottom: 18px;
 }
-.card { padding: 24px 16px; text-align: center; }
-.card.tether { background: linear-gradient(135deg, rgba(38,161,123,0.2), rgba(38,161,123,0.05)); }
-.card.usd { background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(59,130,246,0.05)); }
-.label { font-size: 0.85rem; opacity: 0.7; margin-bottom: 8px; }
-.price { font-size: 2rem; font-weight: 800; letter-spacing: -0.5px; }
-.unit { font-size: 0.75rem; opacity: 0.5; margin-top: 6px; }
-.converter { padding: 22px; margin-bottom: 20px; }
-.converter h2 { text-align: center; margin-bottom: 18px; font-size: 1.15rem; }
-.input-box { margin-bottom: 14px; }
-.input-box label { display: block; font-size: 0.85rem; opacity: 0.8; margin-bottom: 6px; }
+.card { padding: 22px 14px; text-align: center; }
+.card.tether { background: linear-gradient(135deg, rgba(46,204,113,0.18), rgba(46,204,113,0.04)); }
+.card.usd { background: linear-gradient(135deg, rgba(52,152,219,0.18), rgba(52,152,219,0.04)); }
+.label { font-size: 0.82rem; opacity: 0.65; margin-bottom: 6px; }
+.price { font-size: 1.85rem; font-weight: 800; }
+.unit { font-size: 0.72rem; opacity: 0.45; margin-top: 4px; }
+.converter { padding: 20px; margin-bottom: 16px; }
+.converter h2 { text-align: center; margin-bottom: 16px; font-size: 1.1rem; font-weight: 700; }
+.input-box { margin-bottom: 12px; }
+.input-box label { display: block; font-size: 0.82rem; opacity: 0.75; margin-bottom: 5px; }
 .input-box input {
   width: 100%;
-  padding: 16px;
-  background: rgba(0,0,0,0.3);
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 16px;
+  padding: 15px;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
   color: #fff;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-family: inherit;
   text-align: center;
   outline: none;
 }
-.input-box input:focus { border-color: #4ade80; }
-.swap {
-  text-align: center;
-  margin: 6px 0 14px;
-}
+.input-box input:focus { border-color: #2ecc71; }
+.swap { text-align: center; margin: 4px 0 12px; }
 .swap button {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.08);
   border: none;
   color: #fff;
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  font-size: 22px;
+  font-size: 20px;
   cursor: pointer;
 }
+.other-row {
+  background: rgba(255,255,255,0.04);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.other-row .name { font-size: 15px; font-weight: 500; }
+.other-row .price { font-size: 15px; font-weight: 700; color: #2ecc71; }
 .floating-nav {
   position: fixed;
-  bottom: 20px;
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(20, 20, 35, 0.85);
+  background: rgba(18, 18, 30, 0.85);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 28px;
-  padding: 10px 16px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 30px;
+  padding: 8px 14px;
   display: flex;
-  gap: 8px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  gap: 6px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
   z-index: 100;
 }
 .nav-btn {
   background: transparent;
   border: none;
-  color: #aaa;
-  padding: 10px 18px;
-  border-radius: 20px;
+  color: #999;
+  padding: 10px 16px;
+  border-radius: 22px;
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   cursor: pointer;
-  transition: all 0.2s;
 }
 .nav-btn.active {
-  background: rgba(74, 222, 128, 0.2);
-  color: #4ade80;
+  background: rgba(46, 204, 113, 0.18);
+  color: #2ecc71;
+  font-weight: 600;
 }
-.footer { text-align: center; margin-top: 30px; font-size: 0.75rem; opacity: 0.4; }
-.loading { text-align: center; padding: 100px 20px; opacity: 0.6; }
+.footer { text-align: center; margin-top: 24px; font-size: 0.72rem; opacity: 0.4; line-height: 1.6; }
+.loading { text-align: center; padding: 80px 20px; opacity: 0.55; }
+.settings-box { padding: 20px; }
+.settings-box h2 { margin-bottom: 16px; text-align: center; }
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-size: 14px;
+}
 </style>
 </head>
 <body>
@@ -136,18 +154,19 @@ body {
 </div>
 
 <div class="floating-nav">
-  <button class="nav-btn active">خانه</button>
-  <button class="nav-btn">تبدیل</button>
-  <button class="nav-btn">نرخ‌ها</button>
-  <button class="nav-btn">تنظیمات</button>
+  <button class="nav-btn active" onclick="setTab('home')">خانه</button>
+  <button class="nav-btn" onclick="setTab('convert')">تبدیل</button>
+  <button class="nav-btn" onclick="setTab('rates')">نرخ‌ها</button>
+  <button class="nav-btn" onclick="setTab('settings')">تنظیمات</button>
 </div>
 
 <script>
 let usdtRate = 0;
-let usdRate = 0;
+let currentTab = 'home';
+let ratesData = {};
 
 function formatNumber(num) {
-  if (!num) return '';
+  if (!num && num !== 0) return '';
   return Math.round(num).toLocaleString('fa-IR');
 }
 
@@ -167,54 +186,109 @@ async function fetchPrice(symbol) {
   return null;
 }
 
+function setTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  render();
+}
+
 async function loadRates() {
   const app = document.getElementById('app');
   app.innerHTML = `<div class="loading">در حال به‌روزرسانی...</div>`;
 
-  usdtRate = await fetchPrice('tether') || 0;
-  usdRate = await fetchPrice('usd') || 0;
+  const usdt = await fetchPrice('tether');
+  const usd = await fetchPrice('usd');
+  const euro = await fetchPrice('euro');
+  const gbp = await fetchPrice('gbp');
+  const aed = await fetchPrice('aed');
+  const tryLira = await fetchPrice('try');
 
-  if (!usdtRate && !usdRate) {
-    app.innerHTML = `<div class="loading">خطا در دریافت قیمت‌ها<br>دوباره تلاش کنید</div>`;
+  usdtRate = usdt || usd || 0;
+  ratesData = { usdt, usd, euro, gbp, aed, tryLira };
+
+  render();
+}
+
+function render() {
+  const app = document.getElementById('app');
+  const r = ratesData;
+
+  if (currentTab === 'convert') {
+    app.innerHTML = `
+      <div class="glass converter">
+        <h2>🔄 تبدیل تتر ↔ تومان</h2>
+        <div class="input-box">
+          <label>مقدار تتر</label>
+          <input type="text" id="usdtInput" placeholder="1" value="1" oninput="fromUSDT()">
+        </div>
+        <div class="swap">
+          <button onclick="swap()">⇅</button>
+        </div>
+        <div class="input-box">
+          <label>مقدار تومان</label>
+          <input type="text" id="tomanInput" oninput="fromToman()">
+        </div>
+      </div>
+      <div class="footer">نرخ فعلی تتر: ${formatNumber(usdtRate)} تومان</div>
+    `;
+    fromUSDT();
     return;
   }
 
-  app.innerHTML = `
-    <div class="main-cards">
-      <div class="glass card tether">
-        <div class="label">تتر (USDT)</div>
-        <div class="price">${formatNumber(usdtRate)}</div>
-        <div class="unit">تومان</div>
-      </div>
-      <div class="glass card usd">
-        <div class="label">دلار</div>
-        <div class="price">${formatNumber(usdRate)}</div>
-        <div class="unit">تومان</div>
-      </div>
-    </div>
+  if (currentTab === 'rates') {
+    let html = `<div class="glass" style="padding:18px;">
+      <h2 style="text-align:center;margin-bottom:16px;">سایر ارزها</h2>
+    `;
+    const list = [
+      { name: 'یورو', val: r.euro },
+      { name: 'پوند انگلیس', val: r.gbp },
+      { name: 'درهم امارات', val: r.aed },
+      { name: 'لیر ترکیه', val: r.tryLira }
+    ];
+    list.forEach(item => {
+      if (item.val) html += `<div class="other-row"><div class="name">${item.name}</div><div class="price">${formatNumber(item.val)} تومان</div></div>`;
+    });
+    html += `</div>`;
+    app.innerHTML = html;
+    return;
+  }
 
-    <div class="glass converter">
-      <h2>🔄 تبدیل تتر ↔ تومان</h2>
-      <div class="input-box">
-        <label>مقدار تتر</label>
-        <input type="text" id="usdtInput" placeholder="1" value="1" oninput="fromUSDT()">
+  if (currentTab === 'settings') {
+    app.innerHTML = `
+      <div class="glass settings-box">
+        <h2>تنظیمات</h2>
+        <div class="setting-row">
+          <span>به‌روزرسانی خودکار</span>
+          <span>هر ۲۰ ثانیه</span>
+        </div>
+        <div class="setting-row">
+          <span>فونت</span>
+          <span>وزیرمتن</span>
+        </div>
+        <div class="setting-row">
+          <span>منبع قیمت</span>
+          <span>بازار آزاد</span>
+        </div>
+        <div class="setting-row">
+          <span>نسخه</span>
+          <span>2.1</span>
+        </div>
       </div>
-      <div class="swap">
-        <button onclick="swap()">⇅</button>
-      </div>
-      <div class="input-box">
-        <label>مقدار تومان</label>
-        <input type="text" id="tomanInput" oninput="fromToman()">
-      </div>
-    </div>
+      <div class="footer" style="margin-top:20px;">برای استفاده رایگان</div>
+    `;
+    return;
+  }
 
-    <div class="footer">
-      آخرین به‌روزرسانی: ${new Date().toLocaleTimeString('fa-IR')}<br>
-      هر ۲۰ ثانیه به‌روز می‌شود
-    </div>
-  `;
+  // Home tab
+  let html = `<div class="main-cards">`;
+  if (r.usdt) html += `<div class="glass card tether"><div class="label">تتر (USDT)</div><div class="price">${formatNumber(r.usdt)}</div><div class="unit">تومان</div></div>`;
+  if (r.usd) html += `<div class="glass card usd"><div class="label">دلار آمریکا</div><div class="price">${formatNumber(r.usd)}</div><div class="unit">تومان</div></div>`;
+  html += `</div>`;
 
-  fromUSDT();
+  html += `<div class="footer">آخرین به‌روزرسانی: ${new Date().toLocaleTimeString('fa-IR')}<br>هر ۲۰ ثانیه به‌روز می‌شود</div>`;
+
+  app.innerHTML = html;
 }
 
 function fromUSDT() {
