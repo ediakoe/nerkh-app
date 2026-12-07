@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قیمت تتر و دلار</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f0f0f; color: #fff; margin: 0; padding: 16px; }
+    .card { background: #1a1a1a; border-radius: 16px; padding: 20px; margin-bottom: 16px; text-align: center; }
+    .big { font-size: 48px; font-weight: bold; color: #00ff9d; }
+    .label { font-size: 18px; color: #aaa; margin-bottom: 8px; }
+    .list-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #333; }
+    .update { text-align: center; color: #666; font-size: 14px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1 style="text-align:center">قیمت ارز</h1>
+  <div id="usdt" class="card"><div class="label">تتر (USDT)</div><div class="big">...</div></div>
+  <div id="usd" class="card"><div class="label">دلار آمریکا</div><div class="big">...</div></div>
+  <div id="others"></div>
+  <div class="update" id="updated">در حال دریافت...</div>
+  <script>
+    async function load() {
+      try {
+        const res = await fetch('https://nerkh.jahankhahan.shop/data/live.json');
+        const data = await res.json();
+        const rates = data.rates;
+        document.querySelector('#usdt .big').textContent = (rates.tether || 0).toLocaleString('fa-IR');
+        document.querySelector('#usd .big').textContent = (rates.dollar || 0).toLocaleString('fa-IR');
+        const others = [
+          ['یورو', rates.euro],
+          ['پوند', rates.pound],
+          ['درهم', rates.aed],
+          ['لیر', rates.lira],
+          ['یوان', rates.yuan],
+          ['بیت‌کوین', rates.bitcoin]
+        ];
+        document.getElementById('others').innerHTML = others.map(([name, val]) => 
+          `<div class="list-item"><span>${name}</span><span>${(val||0).toLocaleString('fa-IR')} تومان</span></div>`
+        ).join('');
+        document.getElementById('updated').textContent = 'آخرین به‌روزرسانی: ' + (data.date || '') + ' ' + (data.time || '');
+      } catch (e) {
+        document.getElementById('updated').textContent = 'خطا در دریافت قیمت‌ها';
+      }
+    }
+    load();
+    setInterval(load, 60000);
+  </script>
+</body>
+</html>
