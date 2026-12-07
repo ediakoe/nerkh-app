@@ -2,124 +2,127 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>نرخ تتر و دلار - نسخه جدید</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>نرخ ارز - نسخه جدید</title>
 <meta name="theme-color" content="#0a0a12">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 body {
   font-family: 'Vazirmatn', system-ui, sans-serif;
   background: #0a0a12;
-  background-image: radial-gradient(circle at 20% 10%, #1a1a3e 0%, transparent 40%),
-                    radial-gradient(circle at 80% 90%, #2a1a4e 0%, transparent 40%);
+  background-image: radial-gradient(circle at 20% 20%, #1a1a3e 0%, transparent 50%),
+                    radial-gradient(circle at 80% 80%, #2a1a4e 0%, transparent 50%);
   color: #fff;
   min-height: 100vh;
-  padding: 0 0 110px;
+  padding-bottom: 100px;
 }
 .top-bar {
   position: sticky;
   top: 0;
-  background: rgba(10, 10, 18, 0.75);
-  backdrop-filter: blur(16px);
+  background: rgba(10, 10, 18, 0.8);
+  backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(255,255,255,0.08);
-  padding: 16px 18px;
+  padding: 18px 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   z-index: 50;
 }
-.logo { font-weight: 800; font-size: 1.25rem; }
+.logo { font-weight: 800; font-size: 1.3rem; display: flex; align-items: center; gap: 8px; }
 .refresh-btn {
-  background: rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.1);
   border: none;
   color: #fff;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 14px;
-  font-size: 18px;
+  font-size: 20px;
   cursor: pointer;
 }
-.container { padding: 18px 16px; }
+.container { padding: 20px 16px; }
 .glass {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
 }
 .main-cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 18px;
+  gap: 14px;
+  margin-bottom: 20px;
 }
-.card { padding: 22px 14px; text-align: center; }
-.card.tether { background: linear-gradient(135deg, rgba(46,204,113,0.18), rgba(46,204,113,0.04)); }
-.card.usd { background: linear-gradient(135deg, rgba(52,152,219,0.18), rgba(52,152,219,0.04)); }
-.label { font-size: 0.82rem; opacity: 0.65; margin-bottom: 6px; }
-.price { font-size: 1.85rem; font-weight: 800; }
-.unit { font-size: 0.72rem; opacity: 0.45; margin-top: 4px; }
-.converter { padding: 20px; margin-bottom: 16px; }
-.converter h2 { text-align: center; margin-bottom: 16px; font-size: 1.1rem; font-weight: 700; }
-.input-box { margin-bottom: 12px; }
-.input-box label { display: block; font-size: 0.82rem; opacity: 0.75; margin-bottom: 5px; }
+.card { padding: 24px 16px; text-align: center; }
+.card.tether { background: linear-gradient(135deg, rgba(38,161,123,0.2), rgba(38,161,123,0.05)); }
+.card.usd { background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(59,130,246,0.05)); }
+.label { font-size: 0.85rem; opacity: 0.7; margin-bottom: 8px; }
+.price { font-size: 2rem; font-weight: 800; letter-spacing: -0.5px; }
+.unit { font-size: 0.75rem; opacity: 0.5; margin-top: 6px; }
+.converter { padding: 22px; margin-bottom: 20px; }
+.converter h2 { text-align: center; margin-bottom: 18px; font-size: 1.15rem; }
+.input-box { margin-bottom: 14px; }
+.input-box label { display: block; font-size: 0.85rem; opacity: 0.8; margin-bottom: 6px; }
 .input-box input {
   width: 100%;
-  padding: 15px;
-  background: rgba(0,0,0,0.25);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 14px;
+  padding: 16px;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
   color: #fff;
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-family: inherit;
   text-align: center;
   outline: none;
 }
-.input-box input:focus { border-color: #2ecc71; }
-.swap { text-align: center; margin: 4px 0 12px; }
+.input-box input:focus { border-color: #4ade80; }
+.swap {
+  text-align: center;
+  margin: 6px 0 14px;
+}
 .swap button {
-  background: rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.1);
   border: none;
   color: #fff;
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  font-size: 20px;
+  font-size: 22px;
   cursor: pointer;
 }
 .floating-nav {
   position: fixed;
-  bottom: 18px;
+  bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(18, 18, 30, 0.8);
+  background: rgba(20, 20, 35, 0.85);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 30px;
-  padding: 8px 14px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 28px;
+  padding: 10px 16px;
   display: flex;
-  gap: 6px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  gap: 8px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
   z-index: 100;
 }
 .nav-btn {
   background: transparent;
   border: none;
-  color: #999;
-  padding: 10px 16px;
-  border-radius: 22px;
+  color: #aaa;
+  padding: 10px 18px;
+  border-radius: 20px;
   font-family: inherit;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   cursor: pointer;
+  transition: all 0.2s;
 }
 .nav-btn.active {
-  background: rgba(46, 204, 113, 0.18);
-  color: #2ecc71;
-  font-weight: 600;
+  background: rgba(74, 222, 128, 0.2);
+  color: #4ade80;
 }
-.footer { text-align: center; margin-top: 24px; font-size: 0.72rem; opacity: 0.4; line-height: 1.6; }
-.loading { text-align: center; padding: 80px 20px; opacity: 0.55; }
-.version { text-align: center; font-size: 11px; opacity: 0.3; margin-top: 10px; }
+.footer { text-align: center; margin-top: 30px; font-size: 0.75rem; opacity: 0.4; }
+.loading { text-align: center; padding: 100px 20px; opacity: 0.6; }
 </style>
 </head>
 <body>
@@ -130,20 +133,21 @@ body {
 
 <div class="container">
   <div id="app"><div class="loading">در حال دریافت قیمت‌ها...</div></div>
-  <div class="version">نسخه جدید • v2</div>
 </div>
 
 <div class="floating-nav">
   <button class="nav-btn active">خانه</button>
   <button class="nav-btn">تبدیل</button>
   <button class="nav-btn">نرخ‌ها</button>
+  <button class="nav-btn">تنظیمات</button>
 </div>
 
 <script>
 let usdtRate = 0;
+let usdRate = 0;
 
 function formatNumber(num) {
-  if (!num && num !== 0) return '';
+  if (!num) return '';
   return Math.round(num).toLocaleString('fa-IR');
 }
 
@@ -168,7 +172,7 @@ async function loadRates() {
   app.innerHTML = `<div class="loading">در حال به‌روزرسانی...</div>`;
 
   usdtRate = await fetchPrice('tether') || 0;
-  const usdRate = await fetchPrice('usd') || 0;
+  usdRate = await fetchPrice('usd') || 0;
 
   if (!usdtRate && !usdRate) {
     app.innerHTML = `<div class="loading">خطا در دریافت قیمت‌ها<br>دوباره تلاش کنید</div>`;
@@ -183,7 +187,7 @@ async function loadRates() {
         <div class="unit">تومان</div>
       </div>
       <div class="glass card usd">
-        <div class="label">دلار آمریکا</div>
+        <div class="label">دلار</div>
         <div class="price">${formatNumber(usdRate)}</div>
         <div class="unit">تومان</div>
       </div>
