@@ -1,183 +1,159 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>نرخ ارز</title>
-<meta name="theme-color" content="#0f0f0f">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<style>
-* { margin:0; padding:0; box-sizing:border-box; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: #0f0f0f;
-  color: #fff;
-  min-height: 100vh;
-  padding: 16px;
-}
-header {
-  text-align: center;
-  padding: 8px 0 20px;
-  font-size: 22px;
-  font-weight: 700;
-}
-.refresh-btn {
-  position: fixed;
-  top: 12px;
-  left: 12px;
-  background: #1c1c1e;
-  border: none;
-  color: #fff;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  font-size: 22px;
-  cursor: pointer;
-  z-index: 10;
-}
-.featured {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-.card {
-  background: #1c1c1e;
-  border-radius: 20px;
-  padding: 18px 14px;
-  text-align: center;
-}
-.card .label {
-  font-size: 14px;
-  opacity: 0.7;
-  margin-bottom: 8px;
-}
-.card .price {
-  font-size: 32px;
-  font-weight: 800;
-  color: #30d158;
-  line-height: 1.1;
-}
-.card .unit {
-  font-size: 13px;
-  opacity: 0.6;
-  margin-top: 6px;
-}
-.section {
-  font-size: 16px;
-  font-weight: 600;
-  margin: 16px 0 10px;
-}
-.row {
-  background: #1c1c1e;
-  border-radius: 14px;
-  padding: 14px 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-}
-.row .name { font-size: 15px; }
-.row .price { font-size: 16px; font-weight: 600; color: #30d158; }
-.footer {
-  text-align: center;
-  margin-top: 28px;
-  font-size: 12px;
-  opacity: 0.45;
-  line-height: 1.7;
-}
-.loading, .error { text-align: center; padding: 60px 20px; opacity: 0.7; font-size: 15px; line-height: 1.6; }
-.error { color: #ff6b6b; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>نرخ تتر و دلار</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #fff;
+      min-height: 100vh;
+      padding: 20px 16px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    h1 { font-size: 1.6rem; font-weight: 800; }
+    .subtitle { color: #a0aec0; font-size: 0.85rem; margin-top: 6px; }
+    .glass {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+    }
+    .main-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .card {
+      padding: 22px 16px;
+      text-align: center;
+    }
+    .card.tether { background: rgba(38, 161, 123, 0.15); border-color: rgba(38, 161, 123, 0.3); }
+    .card.usd { background: rgba(59, 130, 246, 0.15); border-color: rgba(59, 130, 246, 0.3); }
+    .label { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 8px; }
+    .price { font-size: 1.9rem; font-weight: 800; }
+    .unit { font-size: 0.75rem; color: #94a3b8; margin-top: 4px; }
+    .converter {
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .converter h2 { font-size: 1.1rem; margin-bottom: 16px; text-align: center; }
+    .input-group {
+      margin-bottom: 16px;
+    }
+    .input-group label { display: block; font-size: 0.85rem; margin-bottom: 6px; color: #cbd5e1; }
+    input {
+      width: 100%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: #fff;
+      font-size: 1.1rem;
+      font-family: inherit;
+      text-align: center;
+    }
+    input:focus { outline: none; border-color: #38bdf8; }
+    .refresh-btn {
+      display: block;
+      width: 100%;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .loading { text-align: center; padding: 40px; color: #94a3b8; }
+  </style>
 </head>
 <body>
-<button class="refresh-btn" onclick="loadRates()">↻</button>
-<header>نرخ ارز</header>
-<div id="app"><div class="loading">در حال دریافت قیمت‌ها...</div></div>
+  <header>
+    <h1>نرخ تتر و دلار</h1>
+    <div class="subtitle" id="updated">در حال بارگذاری...</div>
+  </header>
 
-<script>
-async function getPrice(symbol) {
-  const urls = [
-    `https://api.priceto.day/v1/latest/irr/${symbol}`,
-    `https://corsproxy.io/?${encodeURIComponent(`https://api.priceto.day/v1/latest/irr/${symbol}`)}`
-  ];
-  
-  for (const url of urls) {
-    try {
-      const res = await fetch(url);
-      if (!res.ok) continue;
-      const data = await res.json();
-      if (data.success && data.price) return Math.round(data.price / 10);
-    } catch (e) {}
-  }
-  return null;
-}
+  <div id="content" class="loading">در حال دریافت قیمت‌ها...</div>
 
-async function loadRates() {
-  const app = document.getElementById("app");
-  app.innerHTML = `<div class="loading">در حال دریافت قیمت‌ها...</div>`;
+  <script>
+    let usdtRate = 0;
+    let usdRate = 0;
 
-  const usdt = await getPrice("tether");
-  const usd = await getPrice("usd");
-  const euro = await getPrice("euro");
-  const gbp = await getPrice("gbp");
-  const aed = await getPrice("aed");
-  const tryLira = await getPrice("try");
+    async function loadRates() {
+      const content = document.getElementById('content');
+      const updated = document.getElementById('updated');
+      try {
+        const res = await fetch('https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/popular.json');
+        const json = await res.json();
+        const data = json.data || [];
 
-  if (!usdt && !usd) {
-    app.innerHTML = `<div class="error">خطا در دریافت قیمت‌ها<br>دوباره تلاش کنید یا اتصال را بررسی کنید</div>`;
-    return;
-  }
+        const usdt = data.find(i => i.symbol === 'USDT_IRR');
+        const usd = data.find(i => i.symbol === 'USD_IRR_FREE');
 
-  let html = `<div class="featured">`;
+        usdtRate = usdt ? Math.round(usdt.price) : 0;
+        usdRate = usd ? Math.round(usd.price) : 0;
 
-  if (usdt) {
-    html += `
-      <div class="card">
-        <div class="label">تتر (USDT)</div>
-        <div class="price">${usdt.toLocaleString("fa-IR")}</div>
-        <div class="unit">تومان</div>
-      </div>`;
-  }
+        content.innerHTML = `
+          <div class="main-cards">
+            <div class="glass card tether">
+              <div class="label">تتر (USDT)</div>
+              <div class="price">${usdtRate.toLocaleString('fa-IR')}</div>
+              <div class="unit">تومان</div>
+            </div>
+            <div class="glass card usd">
+              <div class="label">دلار آمریکا</div>
+              <div class="price">${usdRate.toLocaleString('fa-IR')}</div>
+              <div class="unit">تومان</div>
+            </div>
+          </div>
 
-  if (usd) {
-    html += `
-      <div class="card">
-        <div class="label">دلار آمریکا</div>
-        <div class="price">${usd.toLocaleString("fa-IR")}</div>
-        <div class="unit">تومان</div>
-      </div>`;
-  }
+          <div class="glass converter">
+            <h2>محاسبه‌گر تتر ↔ تومان</h2>
+            <div class="input-group">
+              <label>مقدار تتر (USDT)</label>
+              <input type="number" id="usdtInput" placeholder="مثلاً ۱۰۰" oninput="convertFromUSDT()">
+            </div>
+            <div class="input-group">
+              <label>مقدار تومان</label>
+              <input type="number" id="tomanInput" placeholder="مثلاً ۳۰۰۰۰۰۰۰" oninput="convertFromToman()">
+            </div>
+          </div>
+        `;
 
-  html += `</div><div class="section">سایر ارزها</div>`;
-
-  const others = [
-    { name: "یورو", price: euro },
-    { name: "پوند انگلیس", price: gbp },
-    { name: "درهم امارات", price: aed },
-    { name: "لیر ترکیه", price: tryLira }
-  ];
-
-  others.forEach(item => {
-    if (item.price) {
-      html += `
-        <div class="row">
-          <div class="name">${item.name}</div>
-          <div class="price">${item.price.toLocaleString("fa-IR")} تومان</div>
-        </div>`;
+        const now = new Date().toLocaleString('fa-IR');
+        updated.textContent = 'آخرین به‌روزرسانی: ' + now;
+      } catch (e) {
+        content.innerHTML = '<div class="loading">خطا در دریافت قیمت. دوباره تلاش می‌شود...</div>';
+      }
     }
-  });
 
-  html += `<div class="footer">
-    آخرین بروزرسانی: ${new Date().toLocaleTimeString("fa-IR")}<br>
-    قیمت‌ها بازار آزاد تهران
-  </div>`;
+    function convertFromUSDT() {
+      const val = parseFloat(document.getElementById('usdtInput').value) || 0;
+      const toman = Math.round(val * usdtRate);
+      document.getElementById('tomanInput').value = toman || '';
+    }
 
-  app.innerHTML = html;
-}
+    function convertFromToman() {
+      const val = parseFloat(document.getElementById('tomanInput').value) || 0;
+      const usdt = usdtRate ? (val / usdtRate).toFixed(2) : 0;
+      document.getElementById('usdtInput').value = usdt || '';
+    }
 
-loadRates();
-setInterval(loadRates, 60000);
-</script>
+    loadRates();
+    setInterval(loadRates, 20000);
+  </script>
 </body>
 </html>
