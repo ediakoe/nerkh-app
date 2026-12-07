@@ -97,13 +97,18 @@ header {
 
 <script>
 async function getPrice(symbol) {
-  try {
-    const res = await fetch(`https://api.priceto.day/v1/latest/irr/${symbol}`);
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    if (data.success && data.price) return Math.round(data.price / 10);
-  } catch (err) {
-    console.error('Error fetching', symbol, err);
+  const urls = [
+    `https://api.priceto.day/v1/latest/irr/${symbol}`,
+    `https://corsproxy.io/?${encodeURIComponent(`https://api.priceto.day/v1/latest/irr/${symbol}`)}`
+  ];
+  
+  for (const url of urls) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (data.success && data.price) return Math.round(data.price / 10);
+    } catch (e) {}
   }
   return null;
 }
@@ -112,69 +117,63 @@ async function loadRates() {
   const app = document.getElementById("app");
   app.innerHTML = `<div class="loading">در حال دریافت قیمت‌ها...</div>`;
 
-  try {
-    const [usdt, usd, euro, gbp, aed, tryLira] = await Promise.all([
-      getPrice("tether"),
-      getPrice("usd"),
-      getPrice("euro"),
-      getPrice("gbp"),
-      getPrice("aed"),
-      getPrice("try")
-    ]);
+  const usdt = await getPrice("tether");
+  const usd = await getPrice("usd");
+  const euro = await getPrice("euro");
+  const gbp = await getPrice("gbp");
+  const aed = await getPrice("aed");
+  const tryLira = await getPrice("try");
 
-    if (!usdt && !usd) {
-      throw new Error("No data received");
-    }
-
-    let html = `<div class="featured">`;
-
-    if (usdt) {
-      html += `
-        <div class="card">
-          <div class="label">تتر (USDT)</div>
-          <div class="price">${usdt.toLocaleString("fa-IR")}</div>
-          <div class="unit">تومان</div>
-        </div>`;
-    }
-
-    if (usd) {
-      html += `
-        <div class="card">
-          <div class="label">دلار آمریکا</div>
-          <div class="price">${usd.toLocaleString("fa-IR")}</div>
-          <div class="unit">تومان</div>
-        </div>`;
-    }
-
-    html += `</div><div class="section">سایر ارزها</div>`;
-
-    const others = [
-      { name: "یورو", price: euro },
-      { name: "پوند انگلیس", price: gbp },
-      { name: "درهم امارات", price: aed },
-      { name: "لیر ترکیه", price: tryLira }
-    ];
-
-    others.forEach(item => {
-      if (item.price) {
-        html += `
-          <div class="row">
-            <div class="name">${item.name}</div>
-            <div class="price">${item.price.toLocaleString("fa-IR")} تومان</div>
-          </div>`;
-      }
-    });
-
-    html += `<div class="footer">
-      آخرین بروزرسانی: ${new Date().toLocaleTimeString("fa-IR")}<br>
-      قیمت‌ها بازار آزاد تهران
-    </div>`;
-
-    app.innerHTML = html;
-  } catch (e) {
-    app.innerHTML = `<div class="error">خطا در دریافت قیمت‌ها<br>اتصال اینترنت را بررسی کنید و دوباره تلاش کنید</div>`;
-    console.error(e);
+  if (!usdt && !usd) {
+    app.innerHTML = `<div class="error">خطا در دریافت قیمت‌ها<br>دوباره تلاش کنید یا اتصال را بررسی کنید</div>`;
+    return;
   }
+
+  let html = `<div class="featured">`;
+
+  if (usdt) {
+    html += `
+      <div class="card">
+        <div class="label">تتر (USDT)</div>
+        <div class="price">${usdt.toLocaleString("fa-IR")}</div>
+        <div class="unit">تومان</div>
+      </div>`;
+  }
+
+  if (usd) {
+    html += `
+      <div class="card">
+        <div class="label">دلار آمریکا</div>
+        <div class="price">${usd.toLocaleString("fa-IR")}</div>
+        <div class="unit">تومان</div>
+      </div>`;
+  }
+
+  html += `</div><div class="section">سایر ارزها</div>`;
+
+  const others = [
+    { name: "یورو", price: euro },
+    { name: "پوند انگلیس", price: gbp },
+    { name: "درهم امارات", price: aed },
+    { name: "لیر ترکیه", price: tryLira }
+  ];
+
+  others.forEach(item => {
+    if (item.price) {
+      html += `
+        <div class="row">
+          <div class="name">${item.name}</div>
+          <div class="price">${item.price.toLocaleString("fa-IR")} تومان</div>
+        </div>`;
+    }
+  });
+
+  html += `<div class="footer">
+    آخرین بروزرسانی: ${new Date().toLocaleTimeString("fa-IR")}<br>
+    قیمت‌ها بازار آزاد تهران
+  </div>`;
+
+  app.innerHTML = html;
 }
 
 loadRates();
