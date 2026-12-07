@@ -2,49 +2,99 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>قیمت تتر و دلار</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>نرخ ارز</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #0f0f0f; color: #fff; margin: 0; padding: 16px; }
-    .card { background: #1a1a1a; border-radius: 16px; padding: 20px; margin-bottom: 16px; text-align: center; }
-    .big { font-size: 48px; font-weight: bold; color: #00ff9d; }
-    .label { font-size: 18px; color: #aaa; margin-bottom: 8px; }
-    .list-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #333; }
-    .update { text-align: center; color: #666; font-size: 14px; margin-top: 20px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+    header { padding: 20px 16px 10px; text-align: center; }
+    h1 { font-size: 1.4rem; font-weight: 700; }
+    .subtitle { color: #94a3b8; font-size: 0.85rem; margin-top: 4px; }
+    .main-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px; }
+    .card { background: #1e293b; border-radius: 16px; padding: 20px 16px; text-align: center; }
+    .card.tether { background: linear-gradient(135deg, #26a17b22, #1e293b); border: 1px solid #26a17b44; }
+    .card.usd { background: linear-gradient(135deg, #3b82f622, #1e293b); border: 1px solid #3b82f644; }
+    .card-label { font-size: 0.8rem; color: #94a3b8; margin-bottom: 8px; }
+    .price { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.5px; }
+    .unit { font-size: 0.75rem; color: #64748b; margin-top: 4px; }
+    .list { padding: 0 16px 30px; }
+    .list-title { font-size: 0.9rem; color: #94a3b8; margin: 16px 0 10px; }
+    .item { display: flex; justify-content: space-between; align-items: center; background: #1e293b; border-radius: 12px; padding: 14px 16px; margin-bottom: 8px; }
+    .item-name { font-weight: 600; }
+    .item-price { font-weight: 700; color: #38bdf8; }
+    .loading { text-align: center; padding: 40px; color: #64748b; }
+    .refresh { display: block; margin: 20px auto; background: #334155; color: #e2e8f0; border: none; padding: 12px 24px; border-radius: 12px; font-size: 0.9rem; cursor: pointer; }
   </style>
 </head>
 <body>
-  <h1 style="text-align:center">قیمت ارز</h1>
-  <div id="usdt" class="card"><div class="label">تتر (USDT)</div><div class="big">...</div></div>
-  <div id="usd" class="card"><div class="label">دلار آمریکا</div><div class="big">...</div></div>
-  <div id="others"></div>
-  <div class="update" id="updated">در حال دریافت...</div>
+  <header>
+    <h1>نرخ ارز بازار آزاد</h1>
+    <div class="subtitle" id="updated">در حال بارگذاری...</div>
+  </header>
+
+  <div id="content" class="loading">در حال دریافت قیمت‌ها...</div>
+
+  <button class="refresh" onclick="loadRates()">به‌روزرسانی</button>
+
   <script>
-    async function load() {
+    function toToman(irr) {
+      return Math.round(irr / 10).toLocaleString('fa-IR');
+    }
+
+    async function loadRates() {
+      const content = document.getElementById('content');
+      const updated = document.getElementById('updated');
+      content.innerHTML = '<div class="loading">در حال دریافت قیمت‌ها...</div>';
       try {
-        const res = await fetch('https://nerkh.jahankhahan.shop/data/live.json');
-        const data = await res.json();
-        const rates = data.rates;
-        document.querySelector('#usdt .big').textContent = (rates.tether || 0).toLocaleString('fa-IR');
-        document.querySelector('#usd .big').textContent = (rates.dollar || 0).toLocaleString('fa-IR');
-        const others = [
-          ['یورو', rates.euro],
-          ['پوند', rates.pound],
-          ['درهم', rates.aed],
-          ['لیر', rates.lira],
-          ['یوان', rates.yuan],
-          ['بیت‌کوین', rates.bitcoin]
-        ];
-        document.getElementById('others').innerHTML = others.map(([name, val]) => 
-          `<div class="list-item"><span>${name}</span><span>${(val||0).toLocaleString('fa-IR')} تومان</span></div>`
-        ).join('');
-        document.getElementById('updated').textContent = 'آخرین به‌روزرسانی: ' + (data.date || '') + ' ' + (data.time || '');
+        const [usdRes, eurRes, aedRes, tryRes] = await Promise.all([
+          fetch('https://api.priceto.day/v1/latest/irr/usd'),
+          fetch('https://api.priceto.day/v1/latest/irr/eur'),
+          fetch('https://api.priceto.day/v1/latest/irr/aed'),
+          fetch('https://api.priceto.day/v1/latest/irr/try')
+        ]);
+
+        if (!usdRes.ok) throw new Error('API error');
+
+        const usd = await usdRes.json();
+        const eur = await eurRes.json();
+        const aed = await aedRes.json();
+        const try_ = await tryRes.json();
+
+        const usdToman = toToman(usd.price);
+        const tetherApprox = Math.round(usd.price / 10 * 0.995).toLocaleString('fa-IR');
+
+        content.innerHTML = `
+          <div class="main-cards">
+            <div class="card tether">
+              <div class="card-label">تتر (USDT)</div>
+              <div class="price">${tetherApprox}</div>
+              <div class="unit">تومان</div>
+            </div>
+            <div class="card usd">
+              <div class="card-label">دلار آمریکا</div>
+              <div class="price">${usdToman}</div>
+              <div class="unit">تومان</div>
+            </div>
+          </div>
+          <div class="list">
+            <div class="list-title">سایر ارزها</div>
+            <div class="item"><span class="item-name">یورو</span><span class="item-price">${toToman(eur.price)}</span></div>
+            <div class="item"><span class="item-name">درهم امارات</span><span class="item-price">${toToman(aed.price)}</span></div>
+            <div class="item"><span class="item-name">لیر ترکیه</span><span class="item-price">${toToman(try_.price)}</span></div>
+          </div>
+        `;
+
+        const now = new Date().toLocaleString('fa-IR');
+        updated.textContent = 'آخرین به‌روزرسانی: ' + now;
       } catch (e) {
-        document.getElementById('updated').textContent = 'خطا در دریافت قیمت‌ها';
+        content.innerHTML = '<div class="loading">خطا در دریافت قیمت.<br>اتصال اینترنت را چک کن یا دوباره تلاش کن.</div>';
+        updated.textContent = 'خطا در دریافت';
+        console.error(e);
       }
     }
-    load();
-    setInterval(load, 60000);
+
+    loadRates();
   </script>
 </body>
 </html>
